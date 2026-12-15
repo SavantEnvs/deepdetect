@@ -1,0 +1,11 @@
+project: savantenvs/deepdetect
+target: fuzz-image-predict
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-image-predict/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_image_predict
+    libfuzzer: true
+    timeout: 10
