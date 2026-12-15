@@ -1,0 +1,11 @@
+project: savantenvs/deepdetect
+target: fuzz-csvts
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-csvts/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_csvts
+    libfuzzer: true
+    timeout: 10

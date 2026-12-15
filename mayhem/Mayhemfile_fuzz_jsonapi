@@ -1,0 +1,11 @@
+project: savantenvs/deepdetect
+target: fuzz-jsonapi
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-jsonapi/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_jsonapi
+    libfuzzer: true
+    timeout: 10
